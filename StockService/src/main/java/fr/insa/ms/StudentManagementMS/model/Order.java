@@ -28,9 +28,8 @@ public class Order {
     @Column(name = "cost")
     private float cost;
     
-    @ManyToOne
     @JoinColumn(name="customerId")
-    private Customer customer;
+    private int customerId;
     
     @ElementCollection
     @CollectionTable(
@@ -67,12 +66,12 @@ public class Order {
 		this.cost = cost;
 	}
 
-	public Customer getCustomer() {
-		return customer;
+	public int getCustomerId() {
+		return customerId;
 	}
 
-	public void setCustomer(Customer customer) {
-		this.customer = customer;
+	public void setCustomerId(int customerId) {
+		this.customerId = customerId;
 	}
 
 	public List<OrderIngredient> getIngredients() {
